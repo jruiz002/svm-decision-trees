@@ -1,5 +1,6 @@
 from data_preprocessing import preprocess_data
 from svm_models import compare_svm_kernels, analyze_separability
+from decision_tree_models import train_decision_tree, evaluate_tree_model, visualize_tree, plot_feature_importance
 from config import DATA_PATH, SVM_KERNELS
 
 
@@ -32,7 +33,7 @@ def main():
     
     print("\n[PASO 1] LIMPIEZA Y PRE-PROCESAMIENTO")
     print("-" * 60)
-    X_train, X_test, y_train, y_test, scaler = preprocess_data(DATA_PATH)
+    X_train, X_test, y_train, y_test, scaler, feature_names = preprocess_data(DATA_PATH)
     
     print("\n[PASO 2] SUPPORT VECTOR MACHINES")
     print("-" * 60)
@@ -40,6 +41,18 @@ def main():
     results = compare_svm_kernels(X_train, X_test, y_train, y_test, kernels=kernels)
     
     analyze_separability(results)
+    
+    print("\n[PASO 3] ÁRBOLES DE DECISIÓN")
+    print("-" * 60)
+    # a. Entrene un DecisionTreeClassifier
+    tree_model = train_decision_tree(X_train, y_train, max_depth=None)
+    evaluate_tree_model(tree_model, X_test, y_test)
+    
+    # b. Visualización (max_depth=3)
+    visualize_tree(tree_model, feature_names, max_depth_viz=3)
+    
+    # c. Feature Importance
+    plot_feature_importance(tree_model, feature_names)
     
     print_final_report(results)
     

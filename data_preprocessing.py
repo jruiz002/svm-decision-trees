@@ -80,4 +80,6 @@ def preprocess_data(filepath, show_correlation_analysis=True):
     
     X_train_scaled, X_test_scaled, scaler = scale_features(X_train, X_test)
     
-    return X_train_scaled, X_test_scaled, y_train, y_test, scaler
+    feature_names = X.columns.tolist()
+    
+    return X_train_scaled, X_test_scaled, y_train, y_test, scaler, feature_names
